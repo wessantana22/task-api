@@ -13,7 +13,7 @@ def get_one(task_id: int):
     return task
 def create(task: TaskCreate):
     if len(task.title) < 3:
-        raise HTTPException(status_code = 400, details = "Title must be at least 3 characters long")
+        raise HTTPException(400, "Title must be at least 3 characters long")
     return task_service.create(task)
 
 def update(task_id: int, data: TaskUpdate):
